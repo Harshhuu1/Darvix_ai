@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pitch Visualizer</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            transition: 0.3s;
+            background: #f4f4f4;
+        }
+
+        body.dark {
+            background: #121212;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark form {
+            background: #1e1e1e;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .toggle {
+            float: right;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark .card {
+            background: #1e1e1e;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+            transition: transform 0.3s;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        #loading {
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .download-btn {
+            margin-top: 10px;
+            display: inline-block;
+            padding: 8px 12px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="toggle" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</div>
+
+    <h1>🎬 Pitch Visualizer</h1>
+
+    <form method="POST" onsubmit="showLoading()">
+        <textarea name="text" rows="4" placeholder="Enter your story..." required></textarea>
+
+        <select name="style">
+            <option value="realistic">Realistic</option>
+            <option value="anime">Anime</option>
+            <option value="sketch">Sketch</option>
+        </select>
+
+        <button type="submit">Generate Storyboard</button>
+    </form>
+
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Generating your storyboard...</p>
+    </div>
+
+    {% if results %}
+        {% for sentence, image in results %}
+            <div class="card">
+                <p><b>{{ sentence }}</b></p>
+                <img src="{{ url_for('static', filename='images/' + image) }}">
+                
+                <a class="download-btn" href="{{ url_for('static', filename='images/' + image) }}" download>
+                    Download Image
+                </a>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- <div class="footer">Built with ❤️ using AI</div> -->
+
+</div>
+
+<script>
+function showLoading() {
+    document.getElementById("loading").style.display = "block";
+}
+
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
