@@ -12,7 +12,8 @@ The goal of this project is to demonstrate how Natural Language Processing and G
 
 <!-- Add screenshots below -->
 
-![UI Screenshot](C:\Users\ASUS\Desktop\Darvix_ai\pitch_visualizer\UI_Screenshot\Screenshot 2026-04-15 223758.png)
+![UI Screenshot](UI_Screenshot/ui.png)
+![UI Screenshot](UI_Screenshot/image.png)
 
 ---
 
